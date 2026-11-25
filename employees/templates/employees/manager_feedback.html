@@ -1,0 +1,490 @@
+
+{% extends "employees/base.html" %}
+{% load static %}
+
+{% block title %}Manager Feedback | RetainWiseAI{% endblock %}
+
+{% block content %}
+
+<style>
+    .manager-feedback-page {
+        max-width: 1200px;
+        margin: 0 auto;
+        color: #263b59;
+    }
+
+    .manager-page-welcome {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 27px 30px;
+        margin-bottom: 25px;
+        border-radius: 18px;
+        background: linear-gradient(120deg, #eaf4ff, #f7fbff);
+        border: 1px solid #dcecff;
+    }
+
+    .manager-page-welcome .eyebrow {
+        color: #2878e5;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+    }
+
+    .manager-page-welcome h1 {
+        margin: 9px 0;
+        font-size: clamp(23px, 3vw, 30px);
+        color: #203b65;
+    }
+
+    .manager-page-welcome p {
+        margin: 0;
+        color: #65758c;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .manager-welcome-icon {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 65px;
+        height: 65px;
+        border-radius: 18px;
+        background: #2878e5;
+        color: white;
+        font-size: 29px;
+    }
+
+    .manager-section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 17px;
+    }
+
+    .manager-section-heading h2 {
+        margin: 0 0 5px;
+        font-size: 20px;
+        color: #263b59;
+    }
+
+    .manager-section-heading p {
+        margin: 0;
+        color: #7a8799;
+        font-size: 13px;
+    }
+
+    .manager-feedback-count {
+        padding: 8px 13px;
+        background: #eaf4ff;
+        color: #2878e5;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .manager-feedback-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .manager-feedback-card {
+        min-width: 0;
+        padding: 23px;
+        background: white;
+        border: 1px solid #e5ecf5;
+        border-radius: 16px;
+        box-shadow: 0 5px 18px rgba(38, 59, 89, 0.045);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .manager-feedback-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 9px 24px rgba(38, 59, 89, 0.09);
+    }
+
+    .manager-feedback-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 17px;
+    }
+
+    .manager-feedback-card h3 {
+        margin: 0 0 7px;
+        color: #263b59;
+        font-size: 17px;
+        overflow-wrap: anywhere;
+    }
+
+    .manager-feedback-date {
+        color: #8490a5;
+        font-size: 11px;
+    }
+
+    .manager-feedback-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 10px;
+        border-radius: 20px;
+        background: #eaf4ff;
+        color: #2878e5;
+        font-size: 10px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .manager-feedback-badge.status-submitted {
+        background: #fff4df;
+        color: #a86a00;
+    }
+
+    .manager-feedback-badge.status-under-review {
+        background: #eaf4ff;
+        color: #2878e5;
+    }
+
+    .manager-feedback-badge.status-resolved {
+        background: #e5f8ed;
+        color: #16834a;
+    }
+
+    .manager-feedback-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+    }
+
+    .manager-meta-chip {
+        padding: 6px 9px;
+        border-radius: 7px;
+        background: #f3f7fc;
+        color: #5f7088;
+        font-size: 11px;
+    }
+
+    .manager-meta-chip.severity-high {
+        background: #fff0f0;
+        color: #d64545;
+    }
+
+    .manager-meta-chip.severity-medium {
+        background: #fff4df;
+        color: #a86a00;
+    }
+
+    .manager-meta-chip.severity-low {
+        background: #e5f8ed;
+        color: #16834a;
+    }
+
+    .manager-feedback-details {
+        display: grid;
+        gap: 15px;
+    }
+
+    .manager-detail-block {
+        padding-bottom: 13px;
+        border-bottom: 1px solid #edf1f7;
+    }
+
+    .manager-detail-block:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .manager-detail-block strong {
+        display: block;
+        margin-bottom: 6px;
+        color: #455771;
+        font-size: 12px;
+    }
+
+    .manager-detail-block p {
+        margin: 0;
+        color: #718096;
+        font-size: 13px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .manager-feedback-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 20px;
+        padding-top: 17px;
+        border-top: 1px solid #edf1f7;
+    }
+
+    .manager-action-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 10px 13px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background 0.2s, transform 0.2s;
+    }
+
+    .manager-action-btn:hover {
+        transform: translateY(-1px);
+    }
+
+    .manager-action-primary {
+        background: #2878e5;
+        color: white;
+    }
+
+    .manager-action-primary:hover {
+        background: #1764cb;
+        color: white;
+    }
+
+    .manager-action-secondary {
+        background: #eaf4ff;
+        color: #2878e5;
+    }
+
+    .manager-action-secondary:hover {
+        background: #d8eaff;
+        color: #1764cb;
+    }
+
+    .manager-empty-state {
+        grid-column: 1 / -1;
+        padding: 55px 20px;
+        text-align: center;
+        background: white;
+        border: 1px dashed #ccd9e9;
+        border-radius: 16px;
+    }
+
+    .manager-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 58px;
+        height: 58px;
+        margin: 0 auto 15px;
+        border-radius: 16px;
+        background: #eaf4ff;
+        color: #2878e5;
+        font-size: 25px;
+    }
+
+    .manager-empty-state h3 {
+        margin: 0 0 8px;
+        color: #263b59;
+        font-size: 18px;
+    }
+
+    .manager-empty-state p {
+        margin: 0;
+        color: #7a8799;
+        font-size: 13px;
+    }
+
+    .manager-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 24px;
+        color: #2878e5;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .manager-back-link:hover {
+        color: #1764cb;
+    }
+
+    @media (max-width: 900px) {
+        .manager-feedback-list {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .manager-page-welcome {
+            padding: 21px;
+        }
+
+        .manager-welcome-icon {
+            width: 48px;
+            height: 48px;
+            font-size: 23px;
+        }
+
+        .manager-feedback-card {
+            padding: 17px;
+        }
+
+        .manager-feedback-card-top {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="manager-feedback-page">
+
+    <!-- Page Welcome -->
+    <section class="manager-page-welcome">
+        <div>
+            <span class="eyebrow">MANAGER WORKSPACE</span>
+
+            <h1>Employee Feedback</h1>
+
+            <p>
+                Review workplace concerns, understand employee needs,
+                and record support actions to improve retention.
+            </p>
+        </div>
+
+        <div class="manager-welcome-icon">☷</div>
+    </section>
+
+    <!-- Section Heading -->
+    <div class="manager-section-heading">
+        <div>
+            <h2>Feedback Management</h2>
+            <p>Review submissions and take appropriate action.</p>
+        </div>
+
+        <span class="manager-feedback-count">
+            {{ feedbacks|length }} Recent Records
+        </span>
+    </div>
+
+    <!-- Feedback Cards -->
+    <div class="manager-feedback-list">
+
+        {% for feedback in feedbacks %}
+
+            <article class="manager-feedback-card">
+
+                <div class="manager-feedback-card-top">
+                    <div>
+                        <h3>{{ feedback.feedback_title }}</h3>
+
+                        <span class="manager-feedback-date">
+                            Submitted {{ feedback.submitted_date|date:"d M Y, h:i A" }}
+                        </span>
+                    </div>
+
+                    <span class="manager-feedback-badge status-{{ feedback.status|slugify }}">
+                        {{ feedback.status }}
+                    </span>
+                </div>
+
+                <div class="manager-feedback-meta">
+
+                    <span class="manager-meta-chip">
+                        {{ feedback.category }}
+                    </span>
+
+                    <span class="manager-meta-chip">
+                        {{ feedback.subcategory }}
+                    </span>
+
+                    <span class="manager-meta-chip severity-{{ feedback.severity|lower }}">
+                        {{ feedback.severity }} Severity
+                    </span>
+
+                </div>
+
+                <div class="manager-feedback-details">
+
+                    <div class="manager-detail-block">
+                        <strong>Employee</strong>
+                        <p>
+                            {% if feedback.anonymous %}
+                                Anonymous
+                            {% else %}
+                                {{ feedback.employee.user.username }}
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <div class="manager-detail-block">
+                        <strong>Description</strong>
+                        <p>{{ feedback.description }}</p>
+                    </div>
+
+                    <div class="manager-detail-block">
+                        <strong>Support Required</strong>
+                        <p>
+                            {% if feedback.support_required %}
+                                {{ feedback.support_required }}
+                            {% else %}
+                                No additional support details provided.
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <div class="manager-detail-block">
+                        <strong>Manager Response</strong>
+                        <p>
+                            {% if feedback.manager_response %}
+                                {{ feedback.manager_response }}
+                            {% else %}
+                                No response recorded yet.
+                            {% endif %}
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="manager-feedback-actions">
+
+                    <a href="{% url 'update_feedback' feedback.id %}"
+                       class="manager-action-btn manager-action-primary">
+                        ✎ Update Feedback
+                    </a>
+
+                    <a href="{% url 'create_manager_action' feedback.id %}"
+                       class="manager-action-btn manager-action-secondary">
+                        ＋ Create Support Action
+                    </a>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="manager-empty-state">
+                <div class="manager-empty-icon">☷</div>
+
+                <h3>No employee feedback yet</h3>
+
+                <p>
+                    When employees submit feedback, it will appear here
+                    for you to review.
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <a href="{% url 'manager_dashboard' %}" class="manager-back-link">
+        ← Back to Manager Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

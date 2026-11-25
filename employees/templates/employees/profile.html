@@ -1,0 +1,131 @@
+
+{% extends 'employees/base.html' %}
+
+{% block title %}My Profile | RetainWiseAI{% endblock %}
+
+{% block content %}
+
+<div class="profile-wrapper">
+
+    <div class="profile-title">
+        <span class="profile-title-icon">✦</span>
+        <h1>Employee Profile</h1>
+        <p>Manage your employment information in one place.</p>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-card-header">
+            <div class="avatar">{{ request.user.username|first|upper }}</div>
+            <div>
+                <h2>Personal & Employment Details</h2>
+                <p>Keep your information accurate and up to date.</p>
+            </div>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="profile-section">
+                <h3 class="section-title">
+                    <span class="section-number">01</span>
+                    Basic Information
+                </h3>
+
+                <div class="profile-grid">
+
+                    <div class="profile-field">
+                        <label for="{{ form.employee_id.id_for_label }}">Employee ID</label>
+                        {{ form.employee_id }}
+                        {% for error in form.employee_id.errors %}
+                            <small class="profile-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="{{ form.department.id_for_label }}">Department</label>
+                        {{ form.department }}
+                        {% for error in form.department.errors %}
+                            <small class="profile-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="{{ form.job_role.id_for_label }}">Job Role</label>
+                        {{ form.job_role }}
+                        {% for error in form.job_role.errors %}
+                            <small class="profile-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="{{ form.joining_date.id_for_label }}">Joining Date</label>
+                        <input
+                            type="date"
+                            name="{{ form.joining_date.html_name }}"
+                            id="{{ form.joining_date.id_for_label }}"
+                            value="{{ form.joining_date.value|default:''|date:'Y-m-d' }}"
+                            max="{% now 'Y-m-d' %}"
+                            required
+                        >
+
+                        {% for error in form.joining_date.errors %}
+                            <small class="profile-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="{{ form.experience_years.id_for_label }}">Experience (Years)</label>
+                        {{ form.experience_years }}
+                        {% for error in form.experience_years.errors %}
+                            <small class="profile-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <h3 class="section-title">
+                    <span class="section-number">02</span>
+                    Additional Information
+                </h3>
+
+                <div class="profile-grid">
+
+                    {% for field in form %}
+                        {% if field.name == 'age' or field.name == 'monthly_income' or field.name == 'job_level' or field.name == 'years_at_company' or field.name == 'overtime' %}
+                            <div class="profile-field">
+                                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+                                {% if field.help_text %}
+                                    <small>{{ field.help_text }}</small>
+                                {% endif %}
+                                {% for error in field.errors %}
+                                    <small class="profile-error">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+
+                </div>
+            </div>
+
+            {% if form.non_field_errors %}
+                <div class="profile-error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="profile-footer">
+                <button type="submit" class="save-profile-btn">
+                    Save Profile <span>→</span>
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Support Action | RetainWiseAI</title>
+
+    <link rel="stylesheet" href="{% static 'employees/css/style.css' %}">
+</head>
+<body>
+
+<div class="auth-container">
+    <h2>Create Support Action</h2>
+
+    <h3>{{ feedback.feedback_title }}</h3>
+
+    <p>
+        <strong>Category:</strong>
+        {{ feedback.category }}
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Save Support Action
+        </button>
+    </form>
+
+    <p>
+        <a href="{% url 'manager_feedback' %}"
+           class="switch-btn">
+            Back to Manager Panel
+        </a>
+    </p>
+</div>
+
+</body>
+</html>

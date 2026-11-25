@@ -1,0 +1,251 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | RetainWiseAI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #edf5ff, #f8fbff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+            color: #24344d;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 440px;
+            background: #ffffff;
+            padding: 28px 34px;
+            border: 1px solid #e1ebf8;
+            border-radius: 18px;
+            box-shadow: 0 12px 35px rgba(40, 120, 229, 0.10);
+        }
+
+        /* ---------- Brand ---------- */
+        .brand {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 10px;
+            border-radius: 14px;
+            background: #2878e5;
+            color: #fff;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-family: 'Poppins', 'Inter', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            color: #263b59;
+        }
+
+        .brand h1 span { color: #2878e5; }
+
+        .brand p {
+            margin: 4px 0 0;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        /* ---------- Title ---------- */
+        .form-title { margin-bottom: 18px; }
+
+        .form-title h2 {
+            margin: 0 0 4px;
+            font-family: 'Poppins', 'Inter', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #263b59;
+        }
+
+        .form-title p {
+            margin: 0;
+            font-size: 13px;
+            color: #718096;
+        }
+
+        /* ---------- Fields ---------- */
+        .field { margin-bottom: 14px; }
+
+        .field label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #344762;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d8e3f1;
+            border-radius: 9px;
+            background: #fbfdff;
+            color: #24344d;
+            font: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: #2878e5;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(40, 120, 229, 0.12);
+        }
+
+        /* Help text: hidden until the field is clicked */
+        .helptext {
+            display: none;
+            margin-top: 6px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: #f4f9ff;
+            font-size: 11.5px;
+            line-height: 1.5;
+            color: #5f7089;
+        }
+
+        .field:focus-within .helptext { display: block; }
+
+        .helptext ul {
+            margin: 0;
+            padding-left: 16px;
+        }
+
+        .helptext li { margin: 1px 0; }
+
+        /* Errors: always visible */
+        .errorlist {
+            list-style: none;
+            margin: 6px 0 0;
+            padding: 0;
+            color: #d93025;
+            font-size: 12px;
+        }
+
+        .form-errors {
+            margin-bottom: 14px;
+            padding: 10px 12px;
+            border-radius: 9px;
+            background: #fff0f1;
+        }
+
+        .form-errors .errorlist { margin: 0; }
+
+        /* ---------- Button & footer ---------- */
+        .submit-btn {
+            width: 100%;
+            margin-top: 6px;
+            padding: 12px;
+            border: none;
+            border-radius: 9px;
+            background: #2878e5;
+            color: #fff;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 14px rgba(40, 120, 229, 0.22);
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #1765cc;
+            transform: translateY(-1px);
+        }
+
+        .bottom-text {
+            text-align: center;
+            margin: 18px 0 0;
+            font-size: 13px;
+            color: #718096;
+        }
+
+        .bottom-text a {
+            color: #2878e5;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .bottom-text a:hover { text-decoration: underline; }
+
+        @media (max-width: 480px) {
+            .register-card { padding: 24px 20px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="register-card">
+
+        <div class="brand">
+            <div class="brand-icon">R</div>
+            <h1>RetainWise<span>AI</span></h1>
+            <p>Employee Feedback &amp; Retention Portal</p>
+        </div>
+
+        <div class="form-title">
+            <h2>Create your account</h2>
+            <p>Register to access your employee workspace.</p>
+        </div>
+
+        <form method="POST" action="{% url 'register' %}">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <div class="helptext">{{ field.help_text|safe }}</div>
+                    {% endif %}
+
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="submit-btn">Create Account</button>
+        </form>
+
+        <p class="bottom-text">
+            Already have an account?
+            <a href="{% url 'login' %}">Sign in</a>
+        </p>
+
+    </div>
+</body>
+</html>

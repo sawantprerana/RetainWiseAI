@@ -1,0 +1,100 @@
+
+{% extends 'employees/base.html' %}
+{% load static %}
+
+{% block title %}Submit Feedback | RetainWiseAI{% endblock %}
+
+{% block content %}
+
+<div class="submit-feedback-wrapper">
+
+  
+    <div class="submit-feedback-title">
+        <div class="submit-feedback-icon">✦</div>
+        <h1>Share Your Feedback</h1>
+        <p>
+            Your voice matters. Share your workplace experience
+            and help us create a better environment.
+        </p>
+    </div>
+
+    
+    <div class="submit-feedback-card">
+
+        <div class="submit-feedback-card-header">
+            <div class="submit-feedback-header-icon">📝</div>
+            <div>
+                <h2>Feedback Details</h2>
+                <p>Please provide accurate information below.</p>
+            </div>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="submit-feedback-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="submit-feedback-field">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                        {% if field.field.required %}
+                            <span class="required-star">*</span>
+                        {% endif %}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="feedback-help-text">
+                            {{ field.help_text }}
+                        </small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <small class="submit-feedback-error">
+                            {{ error }}
+                        </small>
+                    {% endfor %}
+
+                </div>
+            {% endfor %}
+
+            <div class="submit-feedback-note">
+                <span>🔒</span>
+                <p>
+                    Please avoid including passwords or other sensitive
+                    personal information in your feedback.
+                </p>
+            </div>
+
+            <button type="submit" class="submit-feedback-btn">
+                Submit Feedback <span>→</span>
+            </button>
+
+        </form>
+
+        <div class="submit-feedback-footer">
+            <span>Already submitted feedback?</span>
+            <a href="{% url 'my_feedback' %}">
+                View My Feedback →
+            </a>
+        </div>
+
+    </div>
+
+  
+    <div class="submit-feedback-back">
+        <a href="{% url 'dashboard' %}">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

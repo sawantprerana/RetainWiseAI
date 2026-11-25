@@ -1,0 +1,252 @@
+
+{% extends "employees/base.html" %}
+
+{% block title %}Employee Dashboard | RetainWiseAI{% endblock %}
+
+{% block content %}
+
+<div class="employee-dashboard">
+
+    
+    <section class="employee-welcome">
+        <div class="welcome-content">
+            <span class="welcome-label">EMPLOYEE PORTAL</span>
+            <h1>Welcome back, {{ request.user.username }}!</h1>
+            <p>
+                Your workplace experience matters.
+                Manage your profile, share feedback and track updates
+                from your personal dashboard.
+            </p>
+        </div>
+
+        <div class="welcome-illustration">✦</div>
+    </section>
+
+    
+    <section class="dashboard-section">
+        <div class="section-title">
+            <div>
+                <h2>Your Feedback Overview</h2>
+                <p>Track the progress of your workplace feedback.</p>
+            </div>
+            <span class="section-symbol">▤</span>
+        </div>
+
+        <div class="modern-stats">
+
+            <div class="modern-stat stat-purple">
+                <div class="stat-top">
+                    <span>Total Feedback</span>
+                    <span class="stat-icon">▤</span>
+                </div>
+                <h3>{{ total_feedback }}</h3>
+                <p>All your feedback entries</p>
+            </div>
+
+            <div class="modern-stat stat-orange">
+                <div class="stat-top">
+                    <span>Submitted</span>
+                    <span class="stat-icon">↗</span>
+                </div>
+                <h3>{{ pending_feedback }}</h3>
+                <p>Awaiting review</p>
+            </div>
+
+            <div class="modern-stat stat-blue">
+                <div class="stat-top">
+                    <span>Under Review</span>
+                    <span class="stat-icon">◷</span>
+                </div>
+                <h3>{{ under_review_feedback }}</h3>
+                <p>Currently being reviewed</p>
+            </div>
+
+            <div class="modern-stat stat-green">
+                <div class="stat-top">
+                    <span>Resolved</span>
+                    <span class="stat-icon">✓</span>
+                </div>
+                <h3>{{ resolved_feedback }}</h3>
+                <p>Feedback addressed</p>
+            </div>
+
+        </div>
+    </section>
+
+    
+    <div class="employee-main-grid">
+
+        
+        <section class="modern-card">
+            <div class="modern-card-heading">
+                <div class="heading-icon profile-icon-bg">♙</div>
+                <div>
+                    <h2>My Employee Profile</h2>
+                    <p>Your employment information</p>
+                </div>
+            </div>
+
+            {% if profile %}
+                <div class="employee-details">
+
+                    <div class="detail-row">
+                        <span>Employee ID</span>
+                        <strong>{{ profile.employee_id }}</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Department</span>
+                        <strong>{{ profile.department }}</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Job Role</span>
+                        <strong>{{ profile.job_role }}</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Joining Date</span>
+                        <strong>{{ profile.joining_date|date:"d M Y" }}</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Experience</span>
+                        <strong>{{ profile.experience_years }} years</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Job Level</span>
+                        <strong>{{ profile.job_level }}</strong>
+                    </div>
+
+                </div>
+
+                <a href="{% url 'profile' %}" class="modern-primary-link">
+                    Edit My Profile <span>→</span>
+                </a>
+
+            {% else %}
+
+                <p class="empty-message">
+                    Complete your employee profile to get started.
+                </p>
+
+                <a href="{% url 'profile' %}" class="modern-primary-link">
+                    Complete Profile <span>→</span>
+                </a>
+
+            {% endif %}
+        </section>
+
+       
+        <section class="modern-card">
+            <div class="modern-card-heading">
+                <div class="heading-icon services-icon-bg">✧</div>
+                <div>
+                    <h2>Employee Services</h2>
+                    <p>Quick access to your tools</p>
+                </div>
+            </div>
+
+            <div class="modern-services">
+
+                <a href="{% url 'profile' %}" class="modern-service">
+                    <span class="service-icon service-purple">♙</span>
+                    <span class="service-text">
+                        <strong>My Profile</strong>
+                        <small>View and update your details</small>
+                    </span>
+                    <span class="service-arrow">→</span>
+                </a>
+
+                <a href="{% url 'feedback' %}" class="modern-service">
+                    <span class="service-icon service-blue">✎</span>
+                    <span class="service-text">
+                        <strong>Submit Feedback</strong>
+                        <small>Share your workplace experience</small>
+                    </span>
+                    <span class="service-arrow">→</span>
+                </a>
+
+                <a href="{% url 'my_feedback' %}" class="modern-service">
+                    <span class="service-icon service-green">☷</span>
+                    <span class="service-text">
+                        <strong>My Feedback</strong>
+                        <small>Check status and manager responses</small>
+                    </span>
+                    <span class="service-arrow">→</span>
+                </a>
+
+            </div>
+        </section>
+
+    </div>
+
+   
+    <section class="modern-card recent-feedback-card">
+
+        <div class="modern-card-heading recent-heading">
+            <div class="heading-icon feedback-icon-bg">☷</div>
+            <div>
+                <h2>My Recent Feedback</h2>
+                <p>Your latest submissions and their progress</p>
+            </div>
+
+            <a href="{% url 'my_feedback' %}" class="view-all-link">
+                View All →
+            </a>
+        </div>
+
+        {% if recent_feedbacks %}
+
+            {% for feedback in recent_feedbacks %}
+
+                <div class="modern-feedback-item">
+
+                    <div class="feedback-item-main">
+                        <h3>{{ feedback.feedback_title }}</h3>
+
+                        <p>
+                            {{ feedback.category }}
+                            <span class="feedback-dot">•</span>
+                            {{ feedback.submitted_date|date:"d M Y" }}
+                        </p>
+                    </div>
+
+                    <span class="status-badge status-{{ feedback.status|slugify }}">
+                        {{ feedback.status }}
+                    </span>
+
+                    <div class="feedback-manager-response">
+                        <strong>Manager Response</strong>
+
+                        {% if feedback.manager_response %}
+                            <p>{{ feedback.manager_response }}</p>
+                        {% else %}
+                            <p>Waiting for manager response.</p>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="modern-empty-state">
+                <div class="empty-state-icon">✎</div>
+                <h3>No feedback submitted yet</h3>
+                <p>Your submitted feedback and updates will appear here.</p>
+
+                <a href="{% url 'feedback' %}" class="empty-state-link">
+                    Submit Your First Feedback →
+                </a>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

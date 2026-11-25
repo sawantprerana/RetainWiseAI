@@ -1,0 +1,232 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | RetainWiseAI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #edf5ff, #f8fbff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+            color: #24344d;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            background: #ffffff;
+            padding: 28px 34px 26px;
+            border: 1px solid #e1ebf8;
+            border-radius: 18px;
+            box-shadow: 0 12px 35px rgba(40, 120, 229, 0.10);
+        }
+
+        
+        .brand {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 10px;
+            border-radius: 14px;
+            background: #2878e5;
+            color: #fff;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-family: 'Poppins', 'Inter', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            color: #263b59;
+        }
+
+        .brand h1 span { color: #2878e5; }
+
+        .brand p {
+            margin: 4px 0 0;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        
+        .form-title { margin-bottom: 18px; }
+
+        .form-title h2 {
+            margin: 0 0 4px;
+            font-family: 'Poppins', 'Inter', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #263b59;
+        }
+
+        .form-title p {
+            margin: 0;
+            font-size: 13px;
+            color: #718096;
+        }
+
+       
+        .error-message {
+            margin: 0 0 14px;
+            padding: 10px 12px;
+            border-radius: 9px;
+            background: #fff0f1;
+            color: #b42335;
+            font-size: 13px;
+        }
+
+       
+        .field { margin-bottom: 14px; }
+
+        .field label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #344762;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d8e3f1;
+            border-radius: 9px;
+            background: #fbfdff;
+            color: #24344d;
+            font: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+
+        .field input::placeholder { color: #9aa7ba; }
+
+        .field input:focus {
+            border-color: #2878e5;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(40, 120, 229, 0.12);
+        }
+
+        
+        .submit-btn {
+            width: 100%;
+            margin-top: 6px;
+            padding: 12px;
+            border: none;
+            border-radius: 9px;
+            background: #2878e5;
+            color: #fff;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 14px rgba(40, 120, 229, 0.22);
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #1765cc;
+            transform: translateY(-1px);
+        }
+
+        .register-link {
+            text-align: center;
+            margin: 18px 0 0;
+            font-size: 13px;
+            color: #718096;
+        }
+
+        .register-link a,
+        .register-link a:visited {
+            color: #2878e5;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .register-link a:hover { text-decoration: underline; }
+
+        @media (max-width: 480px) {
+            .login-card { padding: 24px 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <div class="brand">
+            <div class="brand-icon">R</div>
+            <h1>RetainWise<span>AI</span></h1>
+            <p>Employee Feedback &amp; Retention Portal</p>
+        </div>
+
+        <div class="form-title">
+            <h2>Employee Login</h2>
+            <p>Sign in to access your employee workspace.</p>
+        </div>
+
+        <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="error-message">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <div class="field">
+                <label for="username">Username</label>
+                <input type="text"
+                       id="username"
+                       name="username"
+                       placeholder="Enter your username"
+                       autocomplete="username"
+                       required>
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Enter your password"
+                       autocomplete="current-password"
+                       required>
+            </div>
+
+            <button type="submit" class="submit-btn">Sign In</button>
+        </form>
+
+        <p class="register-link">
+            Don't have an account?
+            <a href="{% url 'register' %}">Create Account</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

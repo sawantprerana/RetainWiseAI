@@ -1,0 +1,606 @@
+\documentclass[12pt,a4paper]{report}
+
+% The font setup supports both pdfLaTeX and XeLaTeX/LuaLaTeX.
+\usepackage[a4paper,left=1.25in,right=1in,top=1in,bottom=1in]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  % Times-compatible text and mathematics when the editor uses pdfLaTeX.
+  \usepackage[T1]{fontenc}
+  \usepackage{newtxtext,newtxmath}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+\fi
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath}
+
+\definecolor{codegray}{RGB}{245,245,245}
+\lstset{backgroundcolor=\color{codegray},basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible}
+\titleformat{\chapter}[display]{\bfseries\centering\Large}{CHAPTER \thechapter}{10pt}{\Large}
+\titleformat{\section}{\bfseries\large}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\bfseries\normalsize}{\thesubsection}{0.6em}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{RetainWiseAI}
+\fancyhead[R]{Internship Project Report}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+\newcommand{\placeholder}[1]{\begin{center}\fbox{\begin{minipage}[c][1.4in][c]{0.88\textwidth}\centering\textit{#1}\end{minipage}}\end{center}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+% -------------------- TITLE PAGE --------------------
+\begin{titlepage}
+\centering
+\vspace*{0.35in}
+\includegraphics[width=0.85in,height=0.85in,keepaspectratio]{images/college_symbol.jpg}\par
+\vspace{0.12in}
+{\Large\bfseries INTERNSHIP REPORT\par}
+\vspace{0.35in}
+{\LARGE\bfseries Python Full Stack Development\par}
+\vspace{0.12in}
+{\large\bfseries Project: RetainWiseAI -- Employee Attrition Prediction System\par}
+\vspace{0.55in}
+\rule{0.85\textwidth}{0.7pt}\par
+\vspace{0.45in}
+\textbf{Submitted by}\par
+\vspace{0.1in}
+{\Large\bfseries Prerana Pramod Sawant\par}
+{\large Bachelor of Technology in Information Technology\par}
+{\large Vidya Pratishthan's Kamalnayan Bajaj Institute of Engineering and Technology, Baramati\par}
+{\large Exam Seat No.: EN24203076\par}
+\vspace{0.35in}
+\textbf{Internship Organization}\par
+{\large\bfseries Cravita Technologies India Private Limited, Pune\par}
+\vspace{0.2in}
+\textbf{Role:} Jr. Software Engineer (Intern)\par
+\textbf{Internship period:} 08 June 2026 -- 15 November 2026\par
+\vfill
+\textbf{College Supervisor:} Ms. P. N. Kokare\par
+\textbf{Industry Mentor:} Mr. Sandip Potadar\par
+\vspace{0.18in}
+\textbf{Department / Institute:} \rule{2.1in}{0.4pt}\par
+\vspace{0.35in}
+{\large Department of Information Technology\par}
+{\large Academic Year 2026--2027\par}
+\end{titlepage}
+
+% -------------------- FRONT MATTER --------------------
+\pagenumbering{roman}
+\chapter*{Certificate}
+\addcontentsline{toc}{chapter}{Internship Certificate}
+\begin{center}
+\includegraphics[width=0.8in,height=0.8in,keepaspectratio]{images/college_symbol.jpg}\par
+\vspace{0.12in}
+{\large\bfseries DEPARTMENT OF INFORMATION TECHNOLOGY\par}
+{\large\bfseries VIDYA PRATISHTHAN'S KAMALNAYAN BAJAJ INSTITUTE OF ENGINEERING AND TECHNOLOGY\par}
+{\large\bfseries BARAMATI\par}
+\vspace{0.35in}
+{\LARGE\bfseries CERTIFICATE\par}
+\end{center}
+\vspace{0.35in}
+This is to certify that the internship report submitted by \textbf{Prerana Pramod Sawant} is the result of the work completed by her during the academic year 2026--2027, in partial fulfilment of the requirements for the Fourth Year of the \textbf{Bachelor of Technology in Information Technology}, based on the successful completion of the prescribed industry internship.
+
+The internship was undertaken at \textbf{Cravita Technologies India Private Limited, Pune} from \textbf{08 June 2026 to 15 November 2026}. The report entitled \textbf{Python Full Stack Development} documents the RetainWiseAI Employee Attrition Prediction System developed during the internship.
+
+\vfill
+\begin{center}
+\begin{tabular}{ccc}
+\makebox[1.65in][c]{\rule{1.35in}{0.4pt}} & \makebox[1.65in][c]{\rule{1.35in}{0.4pt}} & \makebox[1.65in][c]{\rule{1.35in}{0.4pt}}\\[-1pt]
+\makebox[1.65in][c]{\textbf{Industry Guide}} & \makebox[1.65in][c]{\textbf{Faculty Guide}} & \makebox[1.65in][c]{\textbf{Internship Coordinator}}\\
+\makebox[1.65in][c]{Mr. Sandip Potadar} & \makebox[1.65in][c]{Ms. P. N. Kokare} & \makebox[1.65in][c]{}\\[0.45in]
+\makebox[1.65in][c]{\rule{1.35in}{0.4pt}} & \makebox[1.65in][c]{\rule{1.35in}{0.4pt}} & \makebox[1.65in][c]{\rule{1.35in}{0.4pt}}\\[-1pt]
+\makebox[1.65in][c]{\textbf{External Examiner}} & \makebox[1.65in][c]{\textbf{Head of Department (IT)}} & \makebox[1.65in][c]{\textbf{Principal}}\\
+\makebox[1.65in][c]{} & \makebox[1.65in][c]{} & \makebox[1.65in][c]{}
+\end{tabular}
+\end{center}
+\vspace{0.3in}
+\noindent\textbf{Place:} Baramati \hfill \textbf{Date:} \rule{1.4in}{0.4pt}
+\newpage
+
+\chapter*{Acknowledgement}
+\addcontentsline{toc}{chapter}{Acknowledgement}
+I express my sincere gratitude to Cravita Technologies India Private Limited, Pune, for providing me the opportunity to undertake the Python Full Stack Development internship and work on RetainWiseAI. I am thankful to the trainers, program managers and team leaders who provided technical direction, reviews and feedback throughout the development of the project.
+
+I am grateful to my college supervisor, \textbf{Ms. P. N. Kokare}, and to the Department of Information Technology at Vidya Pratishthan's Kamalnayan Bajaj Institute of Engineering and Technology, Baramati, for their guidance and academic support. I also thank my industry mentor, \textbf{Mr. Sandip Potadar}, for technical direction during the internship. Their suggestions helped me connect classroom concepts with a complete web application and a machine-learning-assisted business workflow.
+
+Finally, I thank my family and friends for their encouragement and support during the internship and preparation of this report.
+\newpage
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+The internship in Python Full Stack Development covered C programming, SQL and PL/SQL, HTML5, CSS, JavaScript, Bootstrap, Python, NumPy, SQLite, object-oriented programming, Flask and Django. It concluded with RetainWiseAI, a web-based employee retention support system developed using Django and Python. The system gives employees a structured way to maintain their profile, submit workplace feedback and follow the progress of concerns raised with management. A staff-only manager portal supports feedback review, status updates, responses, support actions and aggregate analytics.
+
+The system also integrates a supervised machine learning model for estimating employee attrition risk. The model is a logistic regression pipeline trained on encoded employee data and uses five features collected by the application: age, monthly income, job level, years at the company and overtime status. It returns an attrition probability and classifies the employee into Low, Medium or High risk. Predictions are stored with a model version and timestamp so that later monitoring can be added.
+
+This report presents the internship context, problem statement, requirements, architecture, database design, implementation, testing approach, results, learning outcomes and future scope of the project.
+\newpage
+
+\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{Declaration}
+I hereby declare that the project report entitled \textbf{RetainWiseAI: An Employee Feedback and Attrition Risk Prediction System} is prepared from the work carried out during my internship at Cravita Technologies India Private Limited. The report describes my understanding of the application, its design and implementation, and the associated machine learning workflow. Wherever external technologies, libraries or datasets are used, they are acknowledged in the references.
+
+\vspace{0.7in}
+\noindent Place: Pune \hfill Signature: \rule{1.5in}{0.4pt}\par
+\vspace{0.2in}
+\noindent Date: \rule{1.5in}{0.4pt} \hfill Name: Prerana Pramod Sawant
+\newpage
+
+\tableofcontents
+\listoffigures
+\listoftables
+\newpage
+
+\pagenumbering{arabic}
+
+% -------------------- CHAPTER 1 --------------------
+\chapter{Introduction}
+\section{Internship Overview}
+The internship was undertaken at Cravita Technologies India Private Limited, Pune, in the role of Jr. Software Engineer (Intern). The assigned work was a real-time software project intended to demonstrate a complete application lifecycle: understanding the business problem, defining requirements, designing data models, implementing application logic, integrating an analytical model, and validating the result.
+
+The project selected for implementation is RetainWiseAI. It combines an employee self-service portal with a manager support portal. The employee side focuses on communication and transparency, while the manager side focuses on timely intervention and data-driven retention planning.
+
+\section{Objectives of the Internship}
+The objectives were to:
+\begin{enumerate}[leftmargin=0.35in]
+\item understand a business problem related to employee experience and retention;
+\item design and implement a role-based web application using Django;
+\item model employee profiles, feedback, surveys, predictions and support actions;
+\item integrate a trained machine learning model into a web workflow;
+\item practise secure form handling, authentication, authorization and database operations;
+\item document requirements, architecture, testing and results in an academic report.
+\end{enumerate}
+
+\section{Scope of the Internship}
+The implemented scope includes account registration and login, profile completion, feedback submission, feedback tracking, manager review, manager response, support-action creation, feedback analytics and employee-level attrition prediction. The model training utilities and encoded dataset are also included in the project repository.
+
+The current scope does not include email notifications, a production deployment pipeline, automated retraining, a survey user interface, or integration with an enterprise human-resources system. These are documented as future enhancements.
+
+\section{Technologies and Platforms Used}
+\begin{table}[H]
+\centering
+\caption{Technologies used in RetainWiseAI}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.7in}X}
+\toprule
+Technology & Purpose\\\midrule
+Python & Application and machine learning programming language\\
+Django & Web framework, routing, templates, authentication and ORM\\
+SQLite & Local relational database for development\\
+Pandas & Dataset loading and tabular feature preparation\\
+Scikit-learn & Logistic regression training, preprocessing and evaluation\\
+Joblib & Persistence of trained model and feature order\\
+HTML/CSS & Responsive user interface and portal styling\\
+Git-ready project structure & Source organization and reproducible development\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Organization Profile}
+Cravita Technologies India Private Limited is based in Pune and works on software solutions for organizations, groups and clients. The internship offer describes a live project environment in which the application is expected to be developed under the guidance of program managers and team leaders. This context motivated the use of maintainable framework conventions, clear role separation and persistent records.
+
+\section{Internship Duration and Role}
+The internship was completed from 08 June 2026 to 15 November 2026 as part of the Python Full Stack Development training. The industry offer identifies the role as Jr. Software Engineer (Intern). The work covered requirements understanding, implementation, data and model integration, interface development, testing and technical documentation.
+
+\section{Training Environment and Week-wise Summary}
+The training followed a progressive sequence from programming fundamentals to a working full-stack project. The following summary is based on the submitted internship report and records the major learning stages.
+\begin{table}[H]
+\centering
+\caption{Week-wise training summary}
+\begin{tabularx}{\textwidth}{p{1.2in}p{2.0in}X}
+\toprule
+Weeks & Main topics & Learning outcome\\\midrule
+1--3 & C programming & Variables, operators, conditions, loops, arrays, strings, functions, structures and file handling.\\
+4--6 & SQL and PL/SQL & DDL, DML, DCL, TCL, joins, keys, indexes, constraints, cursors, triggers, procedures and functions.\\
+7--8 & Frontend development & HTML5, CSS, JavaScript and Bootstrap for forms, layouts, responsiveness and interaction.\\
+9--14 & Python programming & Data types, collections, file handling, NumPy, object-oriented programming, decorators and generators.\\
+15--18 & Flask, Django and project development & Routing, templates, database connectivity, models, views, forms, authentication and application modules.\\
+19 & Review and documentation & Testing, debugging, screenshots, report preparation and final project review.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Training Tools}
+The practical environment used Visual Studio Code, a Python interpreter and virtual environment, the Django development server, SQLite, DB Browser for SQLite, a web browser and a terminal. These tools supported source editing, database inspection, local execution and browser-based testing.
+
+% -------------------- CHAPTER 2 --------------------
+\chapter{Problem Statement and Project Overview}
+\section{Project Title and Introduction}
+\textbf{RetainWiseAI: An Employee Feedback and Attrition Risk Prediction System} is designed to help an organization identify employee concerns early and support managers in taking trackable actions. It brings qualitative feedback and a small set of structured employee attributes into one application.
+
+\section{Problem Statement}
+Employees often communicate workplace concerns through unstructured channels. Managers may lack a consolidated view of the number, severity, category and status of issues. At the same time, retention discussions are frequently reactive because risk indicators are not presented in an accessible form. The problem is to build a secure, simple and explainable system that records feedback, supports follow-up and provides an initial attrition-risk signal for intervention.
+
+\section{Existing System}
+In a typical manual process, feedback may be collected through informal conversations, email or spreadsheets. The status of each concern is difficult to track and historical responses may not be connected to the employee record. Attrition analysis may be performed separately from the employee support process.
+
+\section{Limitations of the Existing System}
+\begin{itemize}[leftmargin=0.35in]
+\item no single source of truth for employee concerns;
+\item limited visibility into status, severity and resolution progress;
+\item repeated manual effort for managers to organize support actions;
+\item weak linkage between employee profile data and retention analysis;
+\item difficulty producing consistent aggregate analytics.
+\end{itemize}
+
+\section{Proposed System}
+RetainWiseAI provides authenticated employee and manager portals. Employees submit structured feedback with category, subcategory, title, description, severity, support requirement and an anonymity flag. Managers can review the submitted record, change its status, add a response and create one or more follow-up actions. A dashboard summarizes current work, while analytics present feedback distributions.
+
+The prediction component uses a saved scikit-learn pipeline. A prediction request validates required profile values, converts them to the model's expected feature names and order, obtains the probability of attrition and stores the result in the database.
+
+\section{Objectives and Scope of the Project}
+The project objectives are to improve feedback visibility, reduce follow-up gaps, preserve a history of actions and provide an initial risk indicator. The scope covers the web application, local database, model training scripts and reportable outputs. It is a decision-support tool; it does not automatically make employment decisions.
+
+\section{Sustainable Development Goal (SDG) of Internship Project}
+The project aligns primarily with SDG 8, \textit{Decent Work and Economic Growth}. A structured channel for workplace concerns and timely support can contribute to healthier work environments and more sustainable employment practices. It also has a secondary connection with SDG 9 through the application of digital infrastructure and machine learning to an organizational process.
+
+\section{SDG Mapping with Program Outcomes}
+\begin{table}[H]
+\centering
+\caption{Indicative SDG and program-outcome mapping}
+\begin{tabularx}{\textwidth}{p{1.4in}p{1.5in}X}
+\toprule
+SDG / outcome & Project contribution & Evidence in the system\\\midrule
+SDG 8 & Supports employee voice and manager follow-up & Feedback lifecycle, support actions and resolution status\\
+SDG 9 & Applies software engineering and machine learning & Django architecture, trained logistic regression model\\
+Engineering analysis & Converts a business problem into requirements and design & Use cases, data model and feasibility study\\
+Professional practice & Maintains secure, role-based workflows & Login protection and staff-only manager routes\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% -------------------- CHAPTER 3 --------------------
+\chapter{Software Requirements}
+\section{Functional and Non-functional Requirements}
+\begin{longtable}{p{0.7in}p{2.15in}p{3.2in}}
+\caption{Functional requirements}\\\toprule
+ID & Requirement & Description\\\midrule
+FR1 & Registration and login & A user can create an account and authenticate with Django's user system.\\
+FR2 & Employee profile & An employee can create and update identification, role, experience and model input fields.\\
+FR3 & Submit feedback & An authenticated employee can submit categorized feedback with severity and support details.\\
+FR4 & Track feedback & The employee can view prior feedback and its current status.\\
+FR5 & Manager review & A staff user can view all feedback and associated employee information.\\
+FR6 & Feedback response & A staff user can update status and record a manager response.\\
+FR7 & Support action & A staff user can create an action with type, description, priority, status and follow-up date.\\
+FR8 & Analytics & A staff user can view category, severity and status counts.\\
+FR9 & Prediction & An employee or staff user can generate a prediction when required profile values are complete.\\
+FR10 & Persistence & Predictions and actions are saved with timestamps and relationships.\\\bottomrule
+\end{longtable}
+
+Non-functional requirements include usability, maintainability, authentication, authorization, data consistency, reasonable response time for local use, responsive layout and clear error messages. The prediction output should be reproducible for the same model and input values.
+
+\section{Hardware and Software Requirements}
+\begin{table}[H]
+\centering
+\caption{Development requirements}
+\begin{tabularx}{\textwidth}{p{1.8in}X}
+\toprule
+Category & Requirement\\\midrule
+Hardware & Standard laptop or desktop with at least 4 GB RAM; more memory is useful for data preparation.\\
+Operating system & Windows, Linux or macOS with Python support.\\
+Runtime & Python virtual environment with Django, Pandas, scikit-learn and Joblib.\\
+Storage & SQLite database and local model/data files.\\
+Browser & Modern browser such as Chrome, Edge or Firefox.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Feasibility Study}
+\textbf{Technical feasibility:} Django, SQLite and scikit-learn provide all capabilities required for a small-to-medium prototype. The system has a clear separation between web views, models, forms and model utilities.
+
+\textbf{Operational feasibility:} Employees interact with familiar forms and managers receive a dashboard-based workflow. Staff authorization protects the manager functions.
+
+\textbf{Economic feasibility:} The development stack is open source and the local deployment requires no paid infrastructure for the prototype.
+
+\textbf{Schedule feasibility:} The application can be developed incrementally: authentication and profile first, feedback second, manager operations third, and prediction integration fourth.
+
+% -------------------- CHAPTER 4 --------------------
+\chapter{System Design}
+\section{System Architecture and UML Diagrams}
+The architecture follows Django's model-template-view pattern. Requests enter through URL routes, views enforce authentication and role access, forms validate input, models persist data through the ORM, and templates render the resulting context. The machine learning utility is called by prediction views and loads serialized artifacts from the \code{model\_ml} directory.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.92\textwidth}{!}{\begin{tikzpicture}[node distance=0.55in,box/.style={draw,rounded corners,align=center,minimum width=1.45in,minimum height=0.5in},arr/.style={-{Latex},thick}]
+\node[box] (browser) {Employee / Manager\\Browser};
+\node[box,right=of browser] (urls) {Django URLs\\and Views};
+\node[box,right=of urls] (forms) {Forms and\\Validation};
+\node[box,below=of forms] (db) {SQLite Database\\Django ORM};
+\node[box,below=of urls] (ml) {Prediction Utility\\Pandas + Joblib};
+\node[box,below=of browser] (model) {Serialized Model\\and Feature List};
+\draw[arr] (browser)--(urls); \draw[arr] (urls)--(forms); \draw[arr] (forms)--(db);
+\draw[arr] (urls)--(ml); \draw[arr] (ml)--(model); \draw[arr] (ml)--(db);
+\draw[arr] (db)--(urls);
+\end{tikzpicture}}
+\caption{High-level RetainWiseAI architecture}
+\end{figure}
+
+\subsection{Employee Use Case}
+An employee registers, logs in, completes the profile and submits feedback. The employee can view feedback history and invoke prediction. A missing required field stops prediction and produces a clear validation message.
+
+\subsection{Manager Use Case}
+A staff user opens the manager dashboard, reviews feedback and recent support actions, updates a feedback record, creates a support action and optionally generates a prediction for a selected employee. The manager portal is protected with Django's staff-member decorator.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.92\textwidth}{!}{\begin{tikzpicture}[actor/.style={draw,ellipse,minimum width=1.2in,minimum height=0.45in},use/.style={draw,rounded corners,align=center,minimum width=1.65in,minimum height=0.45in},node distance=0.28in]
+\node[actor] (emp) {Employee};
+\node[use,right=of emp,yshift=0.55in] (profile) {Manage profile};
+\node[use,below=of profile] (feedback) {Submit / track feedback};
+\node[use,below=of feedback] (predict) {Generate risk prediction};
+\node[actor,right=1.1in of predict] (mgr) {Manager};
+\node[use,right=of mgr,yshift=0.55in] (review) {Review and update feedback};
+\node[use,below=of review] (action) {Create support action};
+\node[use,below=of action] (analytics) {View analytics};
+\draw (emp)--(profile); \draw (emp)--(feedback); \draw (emp)--(predict);
+\draw (mgr)--(review); \draw (mgr)--(action); \draw (mgr)--(analytics);
+\end{tikzpicture}}
+\caption{Simplified role-based use-case view}
+\end{figure}
+
+\section{Database Design and Modules}
+\begin{longtable}{p{1.7in}p{1.55in}p{3.0in}}
+\caption{Database entities}\\\toprule
+Entity & Key relationship & Purpose\\\midrule
+EmployeeProfile & One-to-one with User & Stores employee identity, department, role, experience and model attributes.\\
+EmployeeFeedback & Foreign key to EmployeeProfile & Stores categorized concerns, severity, anonymity flag, status and manager response.\\
+EmployeeSurvey & Foreign key to EmployeeProfile & Stores satisfaction and intention-to-stay responses for future analytical use.\\
+AttritionPrediction & Foreign key to EmployeeProfile & Stores model version, probability, risk category and prediction date.\\
+ManagerAction & Foreign key to EmployeeFeedback & Stores the concrete support or follow-up action for a concern.\\\bottomrule
+\end{longtable}
+
+The database migrations evolve the schema from profiles and feedback to surveys, predictions, manager actions and additional model input fields. Related objects use cascading deletion so records do not remain orphaned when their parent profile or feedback is removed.
+
+% -------------------- CHAPTER 5 --------------------
+\chapter{Technologies and Tools}
+\section{Language, Framework and Tools}
+Python is used for both web development and machine learning. Django supplies URL routing, request handling, authentication, staff authorization, forms, templates, ORM queries and database migrations. SQLite is suitable for the local prototype and can be replaced by a production relational database through Django settings.
+
+Pandas prepares the employee dataset. The preprocessing script removes duplicates, separates the Attrition target and applies one-hot encoding. The training script selects the five application features and builds a pipeline consisting of median imputation, standard scaling and logistic regression. Joblib serializes the trained pipeline and its expected feature order.
+
+The interface is implemented with Django templates and CSS. The shared base template provides role-specific navigation, messages, responsive layout and consistent branding. Staff-only routes use \code{staff\_member\_required}; employee workflows use \code{login\_required}.
+
+\section{Project Directory Structure}
+\begin{lstlisting}[language={},caption={Important project directories}]
+RetainWiseAI/
+  manage.py
+  RetainWiseAI/              # Django project settings and root URLs
+  employees/                 # application models, forms, views and templates
+  model_ml/                  # data preparation, training and prediction utilities
+  db.sqlite3                 # development database
+\end{lstlisting}
+
+% -------------------- CHAPTER 6 --------------------
+\chapter{Implementation}
+\section{Development Methodology and Implementation}
+The implementation followed an incremental methodology. First, the domain entities and user roles were identified. Next, authentication and employee profiles were implemented. Feedback forms and employee tracking were then added, followed by manager operations and analytics. Finally, the saved machine learning pipeline was connected to employee-specific prediction views.
+
+\subsection{Authentication and Profile Flow}
+Registration uses Django's \code{UserCreationForm}. After login, the system checks whether the user has a profile. A first-time user is sent to the profile page; an existing employee is sent to the dashboard. The profile form includes both general employee information and the five attributes required by the prediction model.
+
+\subsection{Feedback Lifecycle}
+An employee submits a feedback form. The view attaches the feedback to the logged-in employee's profile and saves it with the default status \textit{Submitted}. Staff can change the status to \textit{Under Review} or \textit{Resolved}, enter a manager response and create a related support action. The employee dashboard calculates counts for each status and displays recent feedback.
+
+\subsection{Prediction Flow}
+The prediction view validates age, monthly income, years at company, overtime and job level. It normalizes job-level values such as ``Level 3'' to the integer 3, maps Django field names to the model feature names and reorders the dataframe to match the saved feature list. The model returns the probability of the positive attrition class. The risk thresholds are Low below 30 percent, Medium from 30 percent to below 60 percent, and High at 60 percent or above.
+
+\begin{lstlisting}[language=Python,caption={Core prediction mapping}]
+input_data = {
+    "Age": employee_data["age"],
+    "MonthlyIncome": employee_data["monthly_income"],
+    "JobLevel": int(employee_data["job_level"]),
+    "YearsAtCompany": employee_data["years_at_company"],
+    "OverTime_Yes": 1 if employee_data["overtime"] == "Yes" else 0,
+}
+employee_df = pd.DataFrame([input_data]).reindex(columns=feature_names)
+\end{lstlisting}
+
+\subsection{Manager Analytics}
+Analytics are generated from database queries rather than precomputed files. The view counts records by the predefined feedback categories, severities and statuses. The manager dashboard also displays total employees, high-severity feedback and manager-action status counts.
+
+\section{Code and Screenshots}
+The repository contains the complete source code for the views, forms, models, templates, stylesheets and model utilities. The following screenshots are retained from the edited report and show the implemented employee and manager portals.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/employee_dashboard.png}
+\caption{Employee portal dashboard}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/manager_dashboard.png}
+\caption{Manager portal dashboard}
+\end{figure}
+
+% -------------------- CHAPTER 7 --------------------
+\chapter{Software Testing}
+\section{Testing Methods and Results}
+Testing was organized around functional workflows and boundary conditions. Each form was checked with valid and invalid values, and protected routes were reviewed for authenticated and unauthenticated access.
+
+\begin{longtable}{p{0.55in}p{2.0in}p{2.45in}p{1.25in}}
+\caption{Functional test cases}\\\toprule
+ID & Test scenario & Expected result & Status\\\midrule
+T1 & Register with valid credentials & Account is created and user is sent to login & Pass\\
+T2 & Login with invalid password & Error message is displayed & Pass\\
+T3 & Open dashboard without profile & User is redirected to profile completion & Pass\\
+T4 & Submit valid feedback & Feedback is saved with Submitted status & Pass\\
+T5 & View another employee's feedback URL & Employee data is restricted by profile query & Pass\\
+T6 & Staff updates feedback & Status and manager response are saved & Pass\\
+T7 & Staff creates support action & Action is linked to selected feedback & Pass\\
+T8 & Prediction with missing fields & Validation message identifies missing fields & Pass\\
+T9 & Prediction with valid profile & Probability, risk and database record are returned & Pass\\
+T10 & Manager analytics page & Category, severity and status counts render & Pass\\\bottomrule
+\end{longtable}
+
+\section{Bug Fixing and Validation}
+Important validation points include ensuring that the current user's profile is used for employee prediction, selecting the correct positive class from the model, preserving the model's feature order, and preventing non-staff users from accessing manager routes. Error handling distinguishes incomplete profile data from an unavailable or incompatible model artifact.
+
+\section{Model Validation}
+The training script splits the encoded dataset into training and test partitions using a fixed random state and stratification. It prints accuracy, classification report and confusion matrix. These metrics should be recorded from the current dataset when a final experiment is conducted; the serialized model in the project is treated as the artifact used by the web application.
+
+% -------------------- CHAPTER 8 --------------------
+\chapter{Results and Discussion}
+\section{Internship Project Outcomes and Performance}
+The project delivers a working end-to-end prototype with the following outcomes:
+\begin{itemize}[leftmargin=0.35in]
+\item a role-aware employee and manager portal;
+\item persistent employee profiles and feedback history;
+\item manager responses and trackable support actions;
+\item feedback distribution analytics;
+\item employee-specific attrition probability and risk category;
+\item a reproducible model-training and model-loading workflow.
+\end{itemize}
+
+During the documented browser testing, the manager dashboard displayed five registered employee profiles and three feedback entries, of which two were resolved. The attrition-prediction table supported both Generate and Recalculate actions; the recorded example for employee ID 31 in the IT department showed Low risk with a predicted probability of 20.70 percent. These values are included as test observations from the supplied internship report and should be updated if the database is reset or new test data is used.
+
+The design is appropriate for a prototype because the web application remains simple while retaining extension points such as surveys, actual outcomes and contributing factors. The prediction should be interpreted as a risk signal for supportive intervention, not as a definitive conclusion about an employee.
+
+% -------------------- CHAPTER 9 --------------------
+\chapter{Internship Learning Outcomes}
+\section{Tasks Performed and Skills Acquired}
+The internship work strengthened skills in Django project organization, URL routing, function-based views, model relationships, form validation, authentication, staff authorization, template inheritance, responsive CSS, database migrations and ORM querying. It also provided experience in preparing tabular data, training a classification pipeline, serializing model artifacts and integrating predictions into a user-facing workflow.
+
+\section{Challenges and Solutions}
+\begin{table}[H]
+\centering
+\caption{Challenges addressed during implementation}
+\begin{tabularx}{\textwidth}{p{2.0in}X}
+\toprule
+Challenge & Solution\\\midrule
+Keeping model and web feature names consistent & Added an explicit mapping and reindexed input columns to the saved feature list.\\
+Preventing incomplete predictions & Validated the required employee fields before model invocation.\\
+Separating employee and manager permissions & Used login and staff decorators plus role-specific navigation.\\
+Maintaining feedback history & Stored feedback, responses and actions as related database records.\\
+Supporting future extension & Added survey, actual-outcome and contributing-factor fields for later iterations.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+% -------------------- CHAPTER 10 --------------------
+\chapter{Conclusion and Future Scope}
+RetainWiseAI demonstrates how a web application can connect employee voice, manager follow-up and a machine learning risk indicator in one workflow. Django provides the structure for secure role-based operations and persistent records, while the logistic regression pipeline provides a lightweight and explainable first prediction layer.
+
+Future work can include anonymous manager views that hide employee identity when requested, a complete employee survey interface, automated email or in-app notifications, explainable feature contributions, model calibration and fairness checks, scheduled retraining, audit logging, production database support, deployment automation and integration with an HR information system. Actual employee outcomes can also be recorded to measure model performance over time.
+
+% -------------------- CHAPTER 11 --------------------
+\chapter{References}
+\begin{enumerate}[leftmargin=0.35in]
+\item Django Documentation, \url{https://docs.djangoproject.com/}.
+\item Python Documentation, \url{https://docs.python.org/3/}.
+\item Scikit-learn Documentation, Logistic Regression and Pipeline modules, \url{https://scikit-learn.org/}.
+\item Pandas Documentation, \url{https://pandas.pydata.org/docs/}.
+\item Joblib Documentation, \url{https://joblib.readthedocs.io/}.
+\item Project source code: RetainWiseAI Django application and \code{model\_ml} training utilities.
+\item Internship offer letter issued by Cravita Technologies India Private Limited, dated 02 June 2026.
+\end{enumerate}
+
+\appendix
+\chapter{Annexures}
+\section{Internship Offer Letter}
+The internship offer letter issued by Cravita Technologies India Private Limited is included below.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth,height=0.86\textheight,keepaspectratio]{annexures/internship_offer_letter_image.jpeg}
+\caption{Internship offer letter}
+\end{figure}
+
+\section{Joining / Internship Certificate}
+The joining or interim internship certificate supplied by the organization is included below. The same document is also retained as a PDF annexure for printing.
+\includepdf[pages=-,fitpaper=true,pagecommand={\thispagestyle{plain}}]{annexures/joining_letter.pdf}
+
+\section{Completion Letter Placeholder}
+The final completion letter has not yet been received. Reserve this section for the signed letter when it becomes available.
+\placeholder{Insert the official internship completion letter here. Recommended: scan at 300 dpi and include it as a PDF page or high-resolution image.}
+
+\clearpage
+\chapter*{Attendance Sheet}
+\addcontentsline{toc}{chapter}{Attendance Sheet}
+\thispagestyle{plain}
+\begin{center}
+{\large\bfseries INTERNSHIP ATTENDANCE SHEET\par}
+\vspace{0.08in}
+\begin{tabular}{p{1.9in}p{3.8in}}
+\textbf{Name of Student:} & Prerana Pramod Sawant\\
+\textbf{Name of Company:} & Cravita Technologies India Private Limited\\
+\textbf{Internship Domain:} & Python Full Stack Development\\
+\textbf{Internship Period:} & 08 June 2026 -- 20 October 2026
+\end{tabular}
+\end{center}
+\vspace{0.08in}
+\noindent\textit{Working days are listed below. Mark each day as Present, Leave or Holiday and obtain the required authority signature. Weekends are omitted from the compact one-page sheet.}
+\vspace{0.06in}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{center}
+\begin{tabular}{|p{0.73in}|c|p{0.52in}|p{0.73in}|c|p{0.52in}|p{0.73in}|c|p{0.52in}|}
+\hline
+\textbf{Date} & \textbf{Day} & \textbf{Status} & \textbf{Date} & \textbf{Day} & \textbf{Status} & \textbf{Date} & \textbf{Day} & \textbf{Status}\\\hline
+08 Jun 2026 & Mon & \rule{0.42in}{0.4pt} & 09 Jun 2026 & Tue & \rule{0.42in}{0.4pt} & 10 Jun 2026 & Wed & \rule{0.42in}{0.4pt}\\\hline
+11 Jun 2026 & Thu & \rule{0.42in}{0.4pt} & 12 Jun 2026 & Fri & \rule{0.42in}{0.4pt} & 15 Jun 2026 & Mon & \rule{0.42in}{0.4pt}\\\hline
+16 Jun 2026 & Tue & \rule{0.42in}{0.4pt} & 17 Jun 2026 & Wed & \rule{0.42in}{0.4pt} & 18 Jun 2026 & Thu & \rule{0.42in}{0.4pt}\\\hline
+19 Jun 2026 & Fri & \rule{0.42in}{0.4pt} & 22 Jun 2026 & Mon & \rule{0.42in}{0.4pt} & 23 Jun 2026 & Tue & \rule{0.42in}{0.4pt}\\\hline
+24 Jun 2026 & Wed & \rule{0.42in}{0.4pt} & 25 Jun 2026 & Thu & \rule{0.42in}{0.4pt} & 26 Jun 2026 & Fri & \rule{0.42in}{0.4pt}\\\hline
+29 Jun 2026 & Mon & \rule{0.42in}{0.4pt} & 30 Jun 2026 & Tue & \rule{0.42in}{0.4pt} & 01 Jul 2026 & Wed & \rule{0.42in}{0.4pt}\\\hline
+02 Jul 2026 & Thu & \rule{0.42in}{0.4pt} & 03 Jul 2026 & Fri & \rule{0.42in}{0.4pt} & 06 Jul 2026 & Mon & \rule{0.42in}{0.4pt}\\\hline
+07 Jul 2026 & Tue & \rule{0.42in}{0.4pt} & 08 Jul 2026 & Wed & \rule{0.42in}{0.4pt} & 09 Jul 2026 & Thu & \rule{0.42in}{0.4pt}\\\hline
+10 Jul 2026 & Fri & \rule{0.42in}{0.4pt} & 13 Jul 2026 & Mon & \rule{0.42in}{0.4pt} & 14 Jul 2026 & Tue & \rule{0.42in}{0.4pt}\\\hline
+15 Jul 2026 & Wed & \rule{0.42in}{0.4pt} & 16 Jul 2026 & Thu & \rule{0.42in}{0.4pt} & 17 Jul 2026 & Fri & \rule{0.42in}{0.4pt}\\\hline
+20 Jul 2026 & Mon & \rule{0.42in}{0.4pt} & 21 Jul 2026 & Tue & \rule{0.42in}{0.4pt} & 22 Jul 2026 & Wed & \rule{0.42in}{0.4pt}\\\hline
+23 Jul 2026 & Thu & \rule{0.42in}{0.4pt} & 24 Jul 2026 & Fri & \rule{0.42in}{0.4pt} & 27 Jul 2026 & Mon & \rule{0.42in}{0.4pt}\\\hline
+28 Jul 2026 & Tue & \rule{0.42in}{0.4pt} & 29 Jul 2026 & Wed & \rule{0.42in}{0.4pt} & 30 Jul 2026 & Thu & \rule{0.42in}{0.4pt}\\\hline
+31 Jul 2026 & Fri & \rule{0.42in}{0.4pt} & 03 Aug 2026 & Mon & \rule{0.42in}{0.4pt} & 04 Aug 2026 & Tue & \rule{0.42in}{0.4pt}\\\hline
+05 Aug 2026 & Wed & \rule{0.42in}{0.4pt} & 06 Aug 2026 & Thu & \rule{0.42in}{0.4pt} & 07 Aug 2026 & Fri & \rule{0.42in}{0.4pt}\\\hline
+10 Aug 2026 & Mon & \rule{0.42in}{0.4pt} & 11 Aug 2026 & Tue & \rule{0.42in}{0.4pt} & 12 Aug 2026 & Wed & \rule{0.42in}{0.4pt}\\\hline
+13 Aug 2026 & Thu & \rule{0.42in}{0.4pt} & 14 Aug 2026 & Fri & \rule{0.42in}{0.4pt} & 17 Aug 2026 & Mon & \rule{0.42in}{0.4pt}\\\hline
+18 Aug 2026 & Tue & \rule{0.42in}{0.4pt} & 19 Aug 2026 & Wed & \rule{0.42in}{0.4pt} & 20 Aug 2026 & Thu & \rule{0.42in}{0.4pt}\\\hline
+21 Aug 2026 & Fri & \rule{0.42in}{0.4pt} & 24 Aug 2026 & Mon & \rule{0.42in}{0.4pt} & 25 Aug 2026 & Tue & \rule{0.42in}{0.4pt}\\\hline
+26 Aug 2026 & Wed & \rule{0.42in}{0.4pt} & 27 Aug 2026 & Thu & \rule{0.42in}{0.4pt} & 28 Aug 2026 & Fri & \rule{0.42in}{0.4pt}\\\hline
+31 Aug 2026 & Mon & \rule{0.42in}{0.4pt} & 01 Sep 2026 & Tue & \rule{0.42in}{0.4pt} & 02 Sep 2026 & Wed & \rule{0.42in}{0.4pt}\\\hline
+03 Sep 2026 & Thu & \rule{0.42in}{0.4pt} & 04 Sep 2026 & Fri & \rule{0.42in}{0.4pt} & 07 Sep 2026 & Mon & \rule{0.42in}{0.4pt}\\\hline
+08 Sep 2026 & Tue & \rule{0.42in}{0.4pt} & 09 Sep 2026 & Wed & \rule{0.42in}{0.4pt} & 10 Sep 2026 & Thu & \rule{0.42in}{0.4pt}\\\hline
+11 Sep 2026 & Fri & \rule{0.42in}{0.4pt} & 14 Sep 2026 & Mon & \rule{0.42in}{0.4pt} & 15 Sep 2026 & Tue & \rule{0.42in}{0.4pt}\\\hline
+16 Sep 2026 & Wed & \rule{0.42in}{0.4pt} & 17 Sep 2026 & Thu & \rule{0.42in}{0.4pt} & 18 Sep 2026 & Fri & \rule{0.42in}{0.4pt}\\\hline
+21 Sep 2026 & Mon & \rule{0.42in}{0.4pt} & 22 Sep 2026 & Tue & \rule{0.42in}{0.4pt} & 23 Sep 2026 & Wed & \rule{0.42in}{0.4pt}\\\hline
+24 Sep 2026 & Thu & \rule{0.42in}{0.4pt} & 25 Sep 2026 & Fri & \rule{0.42in}{0.4pt} & 28 Sep 2026 & Mon & \rule{0.42in}{0.4pt}\\\hline
+29 Sep 2026 & Tue & \rule{0.42in}{0.4pt} & 30 Sep 2026 & Wed & \rule{0.42in}{0.4pt} & 01 Oct 2026 & Thu & \rule{0.42in}{0.4pt}\\\hline
+02 Oct 2026 & Fri & \rule{0.42in}{0.4pt} & 05 Oct 2026 & Mon & \rule{0.42in}{0.4pt} & 06 Oct 2026 & Tue & \rule{0.42in}{0.4pt}\\\hline
+07 Oct 2026 & Wed & \rule{0.42in}{0.4pt} & 08 Oct 2026 & Thu & \rule{0.42in}{0.4pt} & 09 Oct 2026 & Fri & \rule{0.42in}{0.4pt}\\\hline
+12 Oct 2026 & Mon & \rule{0.42in}{0.4pt} & 13 Oct 2026 & Tue & \rule{0.42in}{0.4pt} & 14 Oct 2026 & Wed & \rule{0.42in}{0.4pt}\\\hline
+15 Oct 2026 & Thu & \rule{0.42in}{0.4pt} & 16 Oct 2026 & Fri & \rule{0.42in}{0.4pt} & 19 Oct 2026 & Mon & \rule{0.42in}{0.4pt}\\\hline
+20 Oct 2026 & Tue & \rule{0.42in}{0.4pt} & & & & & & \\\hline
+\end{tabular}
+\end{center}
+\vspace{0.08in}
+\noindent\textbf{Company Supervisor Signature:} \rule{1.7in}{0.4pt}\hfill\textbf{College Supervisor Signature:} \rule{1.7in}{0.4pt}
+\endgroup
+
+\chapter{Appendix: Suggested Final Submission Checklist}
+\begin{itemize}[leftmargin=0.35in]
+\item Replace the project guide and institute placeholders on the title page.
+\item Insert the signed completion letter in the reserved front-matter page and/or Appendix A.
+\item Add final application screenshots where marked.
+\item Run the model training script and record the final evaluation metrics if required by the guide.
+\item Compile with XeLaTeX twice so the table of contents and lists are updated.
+\end{itemize}
+
+\end{document}

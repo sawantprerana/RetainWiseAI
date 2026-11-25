@@ -1,0 +1,508 @@
+
+{% extends "employees/base.html" %}
+{% load static %}
+
+{% block title %}Feedback Analytics | RetainWiseAI{% endblock %}
+
+{% block content %}
+
+<style>
+    .manager-analytics-page {
+        max-width: 1200px;
+        margin: 0 auto;
+        color: #263b59;
+    }
+
+    .analytics-welcome {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 27px 30px;
+        margin-bottom: 24px;
+        border-radius: 18px;
+        background: linear-gradient(120deg, #eaf4ff, #f7fbff);
+        border: 1px solid #dcecff;
+    }
+
+    .analytics-eyebrow {
+        color: #2878e5;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+    }
+
+    .analytics-welcome h1 {
+        margin: 9px 0;
+        color: #203b65;
+        font-size: clamp(23px, 3vw, 30px);
+    }
+
+    .analytics-welcome p {
+        margin: 0;
+        color: #65758c;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .analytics-welcome-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 65px;
+        height: 65px;
+        border-radius: 18px;
+        background: #2878e5;
+        color: white;
+        font-size: 28px;
+    }
+
+    .analytics-summary {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .analytics-summary-card {
+        padding: 23px;
+        background: white;
+        border: 1px solid #e5ecf5;
+        border-radius: 15px;
+        box-shadow: 0 5px 18px rgba(38, 59, 89, 0.045);
+    }
+
+    .analytics-summary-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        color: #718096;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .analytics-summary-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 39px;
+        height: 39px;
+        border-radius: 11px;
+        background: #eaf4ff;
+        color: #2878e5;
+        font-size: 20px;
+    }
+
+    .analytics-summary-number {
+        margin: 15px 0 5px;
+        color: #203b65;
+        font-size: 32px;
+        font-weight: 800;
+    }
+
+    .analytics-summary-note {
+        margin: 0;
+        color: #8490a5;
+        font-size: 12px;
+    }
+
+    .analytics-section-heading {
+        margin: 0 0 17px;
+    }
+
+    .analytics-section-heading h2 {
+        margin: 0 0 5px;
+        color: #263b59;
+        font-size: 20px;
+    }
+
+    .analytics-section-heading p {
+        margin: 0;
+        color: #7a8799;
+        font-size: 13px;
+    }
+
+    .analytics-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .analytics-card {
+        min-width: 0;
+        padding: 23px;
+        background: white;
+        border: 1px solid #e5ecf5;
+        border-radius: 16px;
+        box-shadow: 0 5px 18px rgba(38, 59, 89, 0.045);
+    }
+
+    .analytics-card h3 {
+        margin: 0 0 7px;
+        color: #263b59;
+        font-size: 16px;
+    }
+
+    .analytics-card-description {
+        margin: 0 0 20px;
+        color: #8490a5;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .analytics-chart-container {
+        position: relative;
+        width: 100%;
+        height: 285px;
+    }
+
+    .analytics-card-wide {
+        grid-column: 1 / -1;
+    }
+
+    .analytics-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 24px;
+        color: #2878e5;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .analytics-back-link:hover {
+        color: #1764cb;
+    }
+
+    .analytics-chart-error {
+        padding: 15px;
+        border-radius: 10px;
+        background: #fff4df;
+        color: #8a5b00;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 750px) {
+        .analytics-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .analytics-card-wide {
+            grid-column: auto;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .analytics-welcome {
+            padding: 21px;
+        }
+
+        .analytics-welcome-icon {
+            width: 48px;
+            height: 48px;
+            font-size: 22px;
+        }
+
+        .analytics-summary {
+            grid-template-columns: 1fr;
+        }
+
+        .analytics-card,
+        .analytics-summary-card {
+            padding: 18px;
+        }
+
+        .analytics-chart-container {
+            height: 250px;
+        }
+    }
+</style>
+
+<div class="manager-analytics-page">
+
+   
+    <section class="analytics-welcome">
+        <div>
+            <span class="analytics-eyebrow">MANAGER WORKSPACE</span>
+
+            <h1>Employee Feedback Analytics</h1>
+
+            <p>
+                Understand employee concerns, identify common issues,
+                and monitor feedback progress through visual insights.
+            </p>
+        </div>
+
+        <div class="analytics-welcome-icon">▤</div>
+    </section>
+
+    
+    <div class="analytics-summary">
+
+        <div class="analytics-summary-card">
+            <div class="analytics-summary-top">
+                <span>Total Feedback Submissions</span>
+                <span class="analytics-summary-icon">▤</span>
+            </div>
+
+            <div class="analytics-summary-number">
+                {{ total_feedback }}
+            </div>
+
+            <p class="analytics-summary-note">
+                Total feedback recorded in the system
+            </p>
+        </div>
+
+        <div class="analytics-summary-card">
+            <div class="analytics-summary-top">
+                <span>Analytics Overview</span>
+                <span class="analytics-summary-icon">◷</span>
+            </div>
+
+            <div class="analytics-summary-number">3</div>
+
+            <p class="analytics-summary-note">
+                Category, severity and status reports
+            </p>
+        </div>
+
+    </div>
+
+  
+    <div class="analytics-section-heading">
+        <h2>Feedback Insights</h2>
+        <p>Explore how feedback is distributed across the system.</p>
+    </div>
+
+   
+    <div class="analytics-grid">
+
+        <section class="analytics-card">
+            <h3>Feedback by Category</h3>
+
+            <p class="analytics-card-description">
+                Understand which areas employees discuss most often.
+            </p>
+
+            <div class="analytics-chart-container">
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </section>
+
+        <section class="analytics-card">
+            <h3>Feedback by Severity</h3>
+
+            <p class="analytics-card-description">
+                Compare low, medium and high-severity concerns.
+            </p>
+
+            <div class="analytics-chart-container">
+                <canvas id="severityChart"></canvas>
+            </div>
+        </section>
+
+        <section class="analytics-card analytics-card-wide">
+            <h3>Feedback by Status</h3>
+
+            <p class="analytics-card-description">
+                Monitor submitted, under-review and resolved feedback.
+            </p>
+
+            <div class="analytics-chart-container">
+                <canvas id="statusChart"></canvas>
+            </div>
+        </section>
+
+    </div>
+
+    <a href="{% url 'manager_dashboard' %}" class="analytics-back-link">
+        ← Back to Manager Dashboard
+    </a>
+
+</div>
+
+
+{{ category_labels|json_script:"category-labels" }}
+{{ category_counts|json_script:"category-counts" }}
+{{ severity_labels|json_script:"severity-labels" }}
+{{ severity_counts|json_script:"severity-counts" }}
+{{ status_labels|json_script:"status-labels" }}
+{{ status_counts|json_script:"status-counts" }}
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const chartContainers = document.querySelectorAll(
+        '.analytics-chart-container'
+    );
+
+    if (typeof Chart === 'undefined') {
+        chartContainers.forEach(function (container) {
+            container.innerHTML =
+                '<div class="analytics-chart-error">' +
+                'Charts could not load. Check your internet connection ' +
+                'and refresh this page.' +
+                '</div>';
+        });
+
+        return;
+    }
+
+    function readData(id) {
+        const element = document.getElementById(id);
+
+        if (!element) {
+            return [];
+        }
+
+        return JSON.parse(element.textContent);
+    }
+
+    const categoryLabels = readData('category-labels');
+    const categoryCounts = readData('category-counts');
+
+    const severityLabels = readData('severity-labels');
+    const severityCounts = readData('severity-counts');
+
+    const statusLabels = readData('status-labels');
+    const statusCounts = readData('status-counts');
+
+    const commonOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: {
+            duration: 700
+        },
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    color: '#607089',
+                    padding: 18,
+                    usePointStyle: true,
+                    pointStyle: 'circle',
+                    font: {
+                        size: 11
+                    }
+                }
+            },
+            tooltip: {
+                backgroundColor: '#203b65',
+                padding: 12,
+                cornerRadius: 8
+            }
+        }
+    };
+
+ 
+    new Chart(document.getElementById('categoryChart'), {
+        type: 'bar',
+
+        data: {
+            labels: categoryLabels,
+
+            datasets: [{
+                label: 'Feedback Count',
+                data: categoryCounts,
+                backgroundColor: '#4388ee',
+                hoverBackgroundColor: '#2878e5',
+                borderRadius: 7,
+                maxBarThickness: 48
+            }]
+        },
+
+        options: {
+            ...commonOptions,
+
+            scales: {
+                x: {
+                    grid: {
+                        display: false
+                    },
+                    ticks: {
+                        color: '#718096'
+                    },
+                    border: {
+                        display: false
+                    }
+                },
+
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0,
+                        color: '#718096'
+                    },
+                    grid: {
+                        color: '#edf2f8'
+                    },
+                    border: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+
+    
+    new Chart(document.getElementById('severityChart'), {
+        type: 'pie',
+
+        data: {
+            labels: severityLabels,
+
+            datasets: [{
+                data: severityCounts,
+                backgroundColor: [
+                    '#40b981',
+                    '#f5b544',
+                    '#ed6870'
+                ],
+                hoverOffset: 7,
+                borderWidth: 3,
+                borderColor: '#ffffff'
+            }]
+        },
+
+        options: commonOptions
+    });
+
+    
+    new Chart(document.getElementById('statusChart'), {
+        type: 'doughnut',
+
+        data: {
+            labels: statusLabels,
+
+            datasets: [{
+                data: statusCounts,
+                backgroundColor: [
+                    '#4388ee',
+                    '#f5b544',
+                    '#40b981'
+                ],
+                hoverOffset: 7,
+                borderWidth: 3,
+                borderColor: '#ffffff'
+            }]
+        },
+
+        options: {
+            ...commonOptions,
+
+            cutout: '65%'
+        }
+    });
+
+});
+</script>
+
+{% endblock %}

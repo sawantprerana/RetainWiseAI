@@ -1,0 +1,581 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}RetainWiseAI{% endblock %}</title>
+
+    
+    <link rel="stylesheet" href="{% static 'employees/css/style.css' %}?v={% now 'U' %}">
+
+   
+    <style>
+        :root {
+            --sidebar-w: 225px;
+            --blue: #2878e5;
+            --blue-soft: #eaf4ff;
+            --line: #e5ecf5;
+        }
+
+        body {
+            padding-top: 0;
+        }
+
+        .app-layout {
+            min-height: 100vh;
+        }
+
+        
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: var(--sidebar-w);
+            padding: 22px 15px;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            border-right: 1px solid var(--line);
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .sidebar .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin: 3px 5px 38px;
+            color: #263b59;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .brand-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 39px;
+            height: 39px;
+            border-radius: 12px;
+            background: var(--blue);
+            color: #fff;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .sidebar-label {
+            margin: 0 10px 13px;
+            color: #94a3b8;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .sidebar .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 13px;
+            border-radius: 10px;
+            color: #607089;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .sidebar .nav-icon {
+            width: 23px;
+            text-align: center;
+            color: var(--blue);
+            font-size: 19px;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background: var(--blue-soft);
+            color: var(--blue);
+        }
+
+        .sidebar .nav-link.active {
+            font-weight: 800;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 25px;
+        }
+
+        .sidebar-user {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 13px 8px;
+            margin-bottom: 10px;
+            border-top: 1px solid var(--line);
+        }
+
+        .user-avatar,
+        .header-avatar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--blue-soft);
+            color: var(--blue);
+            font-weight: 800;
+        }
+
+        .user-details {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .user-details strong {
+            white-space: normal;
+            overflow-wrap: anywhere;
+            line-height: 1.3;
+            color: #33445d;
+            font-size: 11px;
+        }
+
+        .user-details small {
+            color: #718096;
+            font-size: 11px;
+        }
+
+        .sidebar .logout-link,
+        .sidebar .logout-link .nav-icon {
+            color: #d94b57;
+        }
+
+        .sidebar .logout-link:hover {
+            background: #fff0f1;
+        }
+
+       
+
+        .main-content {
+            min-height: 100vh;
+            min-width: 0;
+            margin-left: var(--sidebar-w);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-header {
+            min-height: 72px;
+            padding: 14px 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .header-label {
+            margin-bottom: 3px;
+            color: var(--blue);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+        }
+
+        .top-header h2 {
+            color: #263b59;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .header-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #43536b;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .page-container {
+            flex: 1;
+            min-width: 0;
+            padding: 22px 26px;
+        }
+
+        .footer {
+            padding: 18px;
+            text-align: center;
+            color: #8490a5;
+            font-size: 11px;
+        }
+
+        
+
+        @media (max-width: 850px) {
+            :root {
+                --sidebar-w: 205px;
+            }
+
+            .sidebar {
+                padding: 20px 12px;
+            }
+
+            .sidebar .brand {
+                font-size: 18px;
+            }
+
+            .page-container {
+                padding: 20px 17px;
+            }
+
+            .top-header {
+                padding: 14px 18px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                bottom: auto;
+                padding: 14px;
+                border-right: none;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .sidebar .brand {
+                margin: 0 4px 15px;
+            }
+
+            .sidebar-label {
+                margin-bottom: 8px;
+            }
+
+            .sidebar-nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .sidebar .nav-link {
+                padding: 9px 10px;
+                font-size: 12px;
+            }
+
+            .sidebar .nav-icon {
+                width: auto;
+                font-size: 16px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 12px;
+                padding-top: 8px;
+            }
+
+            .sidebar-user {
+                display: none;
+            }
+
+            .sidebar .logout-link {
+                display: inline-flex;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .top-header {
+                min-height: 64px;
+                padding: 14px;
+            }
+
+            .top-header h2 {
+                font-size: 16px;
+            }
+
+            .header-profile span {
+                display: none;
+            }
+
+            .page-container {
+                padding: 16px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+  
+    <aside class="sidebar">
+
+        <a href="{% if user.is_authenticated or request.session.is_manager %}{% if request.session.is_manager or request.user.is_staff %}{% url 'manager_dashboard' %}{% else %}{% url 'dashboard' %}{% endif %}{% else %}{% url 'login' %}{% endif %}"
+           class="brand">
+
+            <span class="brand-icon">R</span>
+
+            <span>
+                RetainWise<span style="color:#2878e5;">AI</span>
+            </span>
+
+        </a>
+
+        {% if user.is_authenticated or request.session.is_manager %}
+
+         
+            <p class="sidebar-label">
+                {% if request.session.is_manager or request.user.is_staff %}
+                    MANAGER MENU
+                {% else %}
+                    MAIN MENU
+                {% endif %}
+            </p>
+
+            <nav class="sidebar-nav">
+
+                {% if request.session.is_manager or request.user.is_staff %}
+
+                  
+
+                    <a href="{% url 'manager_dashboard' %}"
+                       class="nav-link {% if request.resolver_match.url_name == 'manager_dashboard' %}active{% endif %}">
+
+                        <span class="nav-icon">▦</span>
+                        <span>Manager Dashboard</span>
+
+                    </a>
+
+                    <a href="{% url 'manager_feedback' %}"
+                       class="nav-link {% if request.resolver_match.url_name == 'manager_feedback' or request.resolver_match.url_name == 'update_feedback' or request.resolver_match.url_name == 'create_manager_action' %}active{% endif %}">
+
+                        <span class="nav-icon">☷</span>
+                        <span>Manage Feedback</span>
+
+                    </a>
+
+                    <a href="{% url 'attrition_analytics' %}"
+                       class="nav-link {% if request.resolver_match.url_name == 'attrition_analytics' %}active{% endif %}">
+
+                        <span class="nav-icon">▤</span>
+                        <span>Feedback Analytics</span>
+
+                    </a>
+
+                {% else %}
+
+                    
+
+                    <a href="{% url 'dashboard' %}"
+                       class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+
+                        <span class="nav-icon">▦</span>
+                        <span>Dashboard</span>
+
+                    </a>
+
+                    <a href="{% url 'profile' %}"
+                       class="nav-link {% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+
+                        <span class="nav-icon">♙</span>
+                        <span>My Profile</span>
+
+                    </a>
+
+                    <a href="{% url 'feedback' %}"
+                       class="nav-link {% if request.resolver_match.url_name == 'feedback' %}active{% endif %}">
+
+                        <span class="nav-icon">✎</span>
+                        <span>Submit Feedback</span>
+
+                    </a>
+
+                    <a href="{% url 'my_feedback' %}"
+                       class="nav-link {% if request.resolver_match.url_name == 'my_feedback' %}active{% endif %}">
+
+                        <span class="nav-icon">☷</span>
+                        <span>My Feedback</span>
+
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+            
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-user">
+
+                    <div class="user-avatar">
+                    {% if request.session.is_manager %}
+                        {{ request.session.manager_username|first|upper }}
+                    {% else %}
+                        {{ request.user.username|first|upper }}
+                    {% endif %}
+                </div>
+
+                <div class="user-details">
+
+                    <strong>
+                        {% if request.session.is_manager %}
+                            {{ request.session.manager_username }}
+                        {% else %}
+                            {{ request.user.username }}
+                        {% endif %}
+                    </strong>
+
+                    <small>
+                        {% if request.session.is_manager or request.user.is_staff %}
+                            Manager Portal
+                        {% else %}
+                            Employee Portal
+                        {% endif %}
+                    </small>
+
+                </div>
+
+                </div>
+
+                <a href="{% url 'logout' %}" class="nav-link logout-link">
+
+                    <span class="nav-icon">↪</span>
+                    <span>Logout</span>
+
+                </a>
+
+            </div>
+
+        {% else %}
+
+          
+
+            <p class="sidebar-label">WELCOME</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="{% url 'login' %}" class="nav-link">
+
+                    <span class="nav-icon">⌂</span>
+                    <span>Login</span>
+
+                </a>
+
+                <a href="{% url 'register' %}" class="nav-link">
+
+                    <span class="nav-icon">＋</span>
+                    <span>Register</span>
+
+                </a>
+
+            </nav>
+
+        {% endif %}
+
+    </aside>
+
+   
+    <div class="main-content">
+
+        <header class="top-header">
+
+            <div>
+
+                <p class="header-label">
+                   {% if user.is_authenticated or request.session.is_manager %}
+                       {% if request.session.is_manager or request.user.is_staff %}
+                            MANAGER PORTAL
+                        {% else %}
+                            EMPLOYEE PORTAL
+                        {% endif %}
+                    {% else %}
+                        WELCOME TO RETAINWISEAI
+                    {% endif %}
+                </p>
+
+                <h2>RetainWiseAI Workspace</h2>
+
+            </div>
+
+                    {% if user.is_authenticated or request.session.is_manager %}
+
+                        <div class="header-profile">
+
+                            <div class="header-avatar">
+                                {% if request.session.is_manager %}
+                                    {{ request.session.manager_username|first|upper }}
+                                {% else %}
+                                    {{ request.user.username|first|upper }}
+                                {% endif %}
+                            </div>
+
+                            <span>
+                                {% if request.session.is_manager %}
+                                    {{ request.session.manager_username }}
+                                {% else %}
+                                    {{ request.user.username }}
+                                {% endif %}
+                            </span>
+
+                        </div>
+
+                    {% endif %}
+        </header>
+
+        <main class="page-container">
+
+            
+            {% if messages %}
+
+                <div class="messages">
+
+                    {% for message in messages %}
+
+                        <div class="message">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+         
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+        <footer class="footer">
+            © 2026 RetainWiseAI · Employee Feedback &amp; Retention System
+        </footer>
+
+    </div>
+
+</div>
+
+</body>
+</html>

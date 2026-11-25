@@ -1,0 +1,111 @@
+{% extends 'employees/base.html' %}
+{% load static %}
+{% load tz %}
+
+{% block title %}My Feedback | RetainWiseAI{% endblock %}
+
+{% block content %}
+
+<div class="my-feedback-wrapper">
+
+    <!-- Page Heading -->
+    <div class="my-feedback-title">
+        <div class="my-feedback-icon">✉</div>
+        <h1>My Feedback</h1>
+        <p>Track your submitted feedback and manager responses.</p>
+    </div>
+
+    <!-- Total Submissions (centered) -->
+    <div class="my-feedback-summary">
+        <div class="summary-icon">📋</div>
+        <div>
+            <span class="summary-label">Total Submissions</span>
+            <h2>{{ feedbacks|length }}</h2>
+        </div>
+    </div>
+
+    <!-- Feedback List -->
+    {% if feedbacks %}
+
+        <div class="my-feedback-list">
+
+            {% for feedback in feedbacks %}
+
+                <div class="my-feedback-card">
+
+                    <div class="feedback-card-top">
+                        <div class="feedback-heading">
+                            <span class="feedback-category">{{ feedback.category }}</span>
+                            <h2>{{ feedback.feedback_title }}</h2>
+                        </div>
+
+                        <span class="status-badge status-{{ feedback.status|slugify }}">
+                            {{ feedback.status }}
+                        </span>
+                    </div>
+
+                    <div class="feedback-meta">
+                        <div class="feedback-meta-item">
+                            <span class="meta-icon">⚡</span>
+                            <div>
+                                <small>Severity</small>
+                                <strong>{{ feedback.severity }}</strong>
+                            </div>
+                        </div>
+
+                        <div class="feedback-meta-item">
+                            <span class="meta-icon">📅</span>
+                            <div>
+                                <small>Submitted On</small>
+                               <strong>{{ feedback.submitted_date|localtime|date:"d M Y, h:i A" }}</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feedback-description">
+                        <h3>📝 Your Feedback</h3>
+                        <p>{{ feedback.description|linebreaksbr }}</p>
+                    </div>
+
+                    <div class="manager-response">
+                        <h3>💬 Manager Response</h3>
+
+                        {% if feedback.manager_response %}
+                            <p>{{ feedback.manager_response|linebreaksbr }}</p>
+                        {% else %}
+                            <p class="no-response">Your feedback is awaiting a manager response.</p>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-feedback-card">
+            <div class="empty-feedback-icon">📭</div>
+            <h2>No Feedback Yet</h2>
+            <p>
+                You haven't submitted any feedback yet.
+                Share your thoughts to help improve your workplace.
+            </p>
+
+            <a href="{% url 'feedback' %}" class="feedback-primary-btn">
+                + Submit Your First Feedback
+            </a>
+        </div>
+
+    {% endif %}
+
+    <!-- Page Actions -->
+    <div class="feedback-page-actions">
+        <a href="{% url 'feedback' %}" class="feedback-primary-btn">+ Submit New Feedback</a>
+        <a href="{% url 'dashboard' %}" class="feedback-secondary-btn">← Back to Dashboard</a>
+    </div>
+
+</div>
+
+{% endblock %}

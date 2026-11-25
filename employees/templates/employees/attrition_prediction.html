@@ -1,0 +1,448 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Attrition Prediction | RetainWiseAI</title>
+
+    <link rel="stylesheet"
+          href="{% static 'employees/css/style.css' %}">
+
+    <style>
+        body {
+            background: #f3f7fc;
+            color: #243247;
+            font-family: Arial, sans-serif;
+        }
+
+        .prediction-container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 25px;
+        }
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            color: #174ea6;
+            margin-bottom: 8px;
+        }
+
+        .section-card {
+            background: white;
+            padding: 24px;
+            margin-bottom: 22px;
+            border: 1px solid #dce6f2;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(30, 64, 110, 0.06);
+        }
+
+        .section-card h2 {
+            color: #174ea6;
+            margin-top: 0;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .profile-item {
+            padding: 14px;
+            background: #f5f8fd;
+            border-radius: 9px;
+        }
+
+        .profile-item span {
+            display: block;
+            color: #61718a;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .profile-item strong {
+            overflow-wrap: anywhere;
+        }
+
+        .predict-button {
+            background: #2463c5;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .predict-button:hover {
+            background: #174ea6;
+        }
+
+        .risk-result {
+            border-left: 5px solid #2463c5;
+        }
+
+        .risk-low {
+            color: #16803d;
+        }
+
+        .risk-medium {
+            color: #b77908;
+        }
+
+        .risk-high {
+            color: #c53030;
+        }
+
+        .probability {
+            font-size: 30px;
+            font-weight: bold;
+            color: #174ea6;
+        }
+
+        .feedback-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e3eaf3;
+        }
+
+        .feedback-item:last-child {
+            border-bottom: none;
+        }
+
+        .error-message {
+            background: #fff0f0;
+            color: #a61b1b;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 10px 0 25px;
+            color: #174ea6;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .prediction-container {
+                padding: 14px;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .explanation-note {
+            background: #eef5ff;
+            border-left: 4px solid #2463c5;
+            padding: 14px;
+            border-radius: 8px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .explanation-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        .explanation-table th,
+        .explanation-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e3eaf3;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .explanation-table th {
+            background: #f5f8fd;
+            color: #174ea6;
+        }
+
+        .push-higher {
+            color: #c53030;
+            font-weight: bold;
+        }
+
+        .push-lower {
+            color: #16803d;
+            font-weight: bold;
+        }
+
+        .explanation-table td {
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 600px) {
+            .explanation-table th,
+            .explanation-table td {
+                padding: 8px 5px;
+                font-size: 12px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="prediction-container">
+
+    <header class="page-header">
+        <h1>My Attrition Prediction</h1>
+        <p>
+            View your profile details, estimate your attrition risk,
+            and review your recent feedback.
+        </p>
+    </header>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    {% if error_message %}
+        <div class="error-message">
+            {{ error_message }}
+        </div>
+    {% endif %}
+
+
+    <section class="section-card">
+        <h2>Your Employee Profile</h2>
+
+        <div class="profile-grid">
+            <div class="profile-item">
+                <span>Employee ID</span>
+                <strong>{{ profile.employee_id }}</strong>
+            </div>
+
+            <div class="profile-item">
+                <span>Employee Username</span>
+                <strong>{{ request.user.username }}</strong>
+            </div>
+
+            <div class="profile-item">
+                <span>Age</span>
+                <strong>{{ profile.age|default:"Not provided" }}</strong>
+            </div>
+
+            <div class="profile-item">
+                <span>Monthly Income</span>
+                <strong>
+                    {% if profile.monthly_income != None %}
+                        ₹{{ profile.monthly_income }}
+                    {% else %}
+                        Not provided
+                    {% endif %}
+                </strong>
+            </div>
+
+            <div class="profile-item">
+                <span>Job Level</span>
+                <strong>{{ profile.job_level }}</strong>
+            </div>
+
+            <div class="profile-item">
+                <span>Years at Company</span>
+                <strong>
+                    {{ profile.years_at_company|default_if_none:"Not provided" }}
+                </strong>
+            </div>
+
+            <div class="profile-item">
+                <span>Overtime</span>
+                <strong>{{ profile.overtime|default:"Not provided" }}</strong>
+            </div>
+
+            <div class="profile-item">
+                <span>Department</span>
+                <strong>{{ profile.department }}</strong>
+            </div>
+        </div>
+
+        <p>
+            Prediction inputs are taken from your saved employee profile.
+            To correct them, update your profile first.
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button class="predict-button" type="submit">
+                Predict My Attrition Risk
+            </button>
+        </form>
+    </section>
+
+   
+    {% if prediction %}
+        <section class="section-card risk-result">
+            <h2>Your Prediction Result</h2>
+
+            <p>
+                <strong>Attrition Probability</strong>
+            </p>
+
+            <div class="probability">
+                {{ prediction.probability }}%
+            </div>
+
+            <p>
+                <strong>Risk Category: </strong>
+
+                {% if prediction.risk == "Low" %}
+                    <span class="risk-low">Low</span>
+                {% elif prediction.risk == "Medium" %}
+                    <span class="risk-medium">Medium</span>
+                {% else %}
+                    <span class="risk-high">High</span>
+                {% endif %}
+            </p>
+
+            <p>
+                This is an estimate from a machine learning model,
+                not a certainty that an employee will leave.
+            </p>
+
+            {% if saved_prediction %}
+                <p>
+                    <strong>Prediction saved:</strong>
+                    {{ saved_prediction.prediction_date|date:"d M Y, h:i A" }}
+                </p>
+            {% endif %}
+        </section>
+    {% endif %}
+    
+        
+        {% if prediction and prediction.explanations %}
+        <section class="section-card">
+            <h2>Why Did the Model Predict This Risk?</h2>
+
+            <p class="explanation-note">
+                This explanation shows how your five profile inputs contribute
+                to the trained Logistic Regression model's estimated attrition
+                risk. These are model calculations, not proof of the actual
+                reasons an employee may leave.
+            </p>
+
+            {% if prediction.baseline_probability != None %}
+                <p>
+                    <strong>Model baseline probability:</strong>
+                    {{ prediction.baseline_probability }}%
+                </p>
+                <p>
+                    The baseline is the model's estimated probability when
+                    its scaled input features are all zero. It is a reference
+                    point, not necessarily the average employee's observed risk.
+                </p>
+            {% endif %}
+
+            <div style="overflow-x: auto;">
+                <table class="explanation-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Employee Value</th>
+                            <th>Contribution</th>
+                            <th>Model Interpretation</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in prediction.explanations %}
+                        <tr>
+                            <td>{{ item.feature }}</td>
+                            <td>{{ item.value }}</td>
+                            <td>
+                                {{ item.contribution|stringformat:"%+.4f" }}
+                            </td>
+                            <td>
+                                {% if item.contribution > 0.000001 %}
+                                    <span class="push-higher">
+                                        {{ item.direction }}
+                                    </span>
+                                {% elif item.contribution < -0.000001 %}
+                                    <span class="push-lower">
+                                        {{ item.direction }}
+                                    </span>
+                                {% else %}
+                                    {{ item.direction }}
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <p style="margin-top: 16px; color: #61718a; font-size: 13px;">
+                Positive contributions push the model's estimated attrition
+                probability higher; negative contributions push it lower.
+                The contribution values are log-odds units, not percentages.
+            </p>
+        </section>
+        {% endif %}
+
+
+    
+    <section class="section-card">
+        <h2>Your Recent Feedback</h2>
+
+        <p>Total feedback submitted: {{ total_feedback }}</p>
+
+        {% for feedback in feedbacks %}
+            <div class="feedback-item">
+                <h3>{{ feedback.feedback_title }}</h3>
+
+                <p>
+                    <strong>Category:</strong> {{ feedback.category }}
+                    &nbsp; | &nbsp;
+                    <strong>Severity:</strong> {{ feedback.severity }}
+                </p>
+
+                <p>
+                    <strong>Status:</strong> {{ feedback.status }}
+                </p>
+
+                <p>
+                    <strong>Support required:</strong>
+                    {{ feedback.support_required }}
+                </p>
+
+                <p>
+                    <strong>Manager response:</strong>
+                    {% if feedback.manager_response %}
+                        {{ feedback.manager_response }}
+                    {% else %}
+                        No response recorded yet.
+                    {% endif %}
+                </p>
+            </div>
+        {% empty %}
+            <p>You have not submitted any feedback yet.</p>
+        {% endfor %}
+
+        <a href="{% url 'my_feedback' %}">
+            View all my feedback
+        </a>
+    </section>
+
+    <a href="{% url 'dashboard' %}" class="back-link">
+        &larr; Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
